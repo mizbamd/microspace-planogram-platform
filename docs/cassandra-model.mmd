@@ -1,0 +1,30 @@
+erDiagram
+    FIXTURE_PLACEMENT_BY_CLUB {
+        int club_nbr PK
+        text planogram_id PK
+        text fixture_id PK
+        int item_nbr PK
+        int shelf_position
+        int facings
+        text segment
+        date effective_date
+    }
+    ITEM_PLACEMENT_BY_CLUB_ITEM {
+        int club_nbr PK
+        int item_nbr PK
+        text fixture_id PK
+        text planogram_id
+        int shelf_position
+        int facings
+    }
+    SPACE_CHANGE_HISTORY {
+        int club_nbr PK
+        int item_nbr PK
+        timestamp changed_at PK
+        timeuuid change_id PK
+        text change_type
+        text fixture_id
+        text planogram_id
+    }
+    FIXTURE_PLACEMENT_BY_CLUB ||--o{ ITEM_PLACEMENT_BY_CLUB_ITEM : materializes
+    FIXTURE_PLACEMENT_BY_CLUB ||--o{ SPACE_CHANGE_HISTORY : appends
